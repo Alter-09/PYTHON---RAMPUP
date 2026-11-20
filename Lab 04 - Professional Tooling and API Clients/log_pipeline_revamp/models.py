@@ -1,7 +1,8 @@
-"""Data models for log procedssing"""
+"""Data models for log processing."""
 
 from dataclasses import dataclass
 from datetime import datetime
+from log_pipeline_revamp.errors import LogParseError
 
 
 @dataclass(frozen=True)
@@ -41,4 +42,3 @@ class LogEntry:
             service=service.strip(),
             message=message.strip(),
         )
-

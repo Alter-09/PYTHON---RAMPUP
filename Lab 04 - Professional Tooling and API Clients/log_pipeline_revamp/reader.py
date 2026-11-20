@@ -1,7 +1,7 @@
-from contextlib import contextmanager
-from typing import Generator, TextIO
+import logging
 from pathlib import Path
-from log_pipeline_revamp.models import LogEntry
+from typing import Generator
+from log_pipeline_revamp.errors import ResourceNotFoundError
 
 logger_reader = logging.getLogger("log_pipeline_revamp.reader")
 

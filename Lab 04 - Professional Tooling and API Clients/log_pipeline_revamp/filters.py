@@ -1,3 +1,7 @@
+import logging
+from typing import Generator, Iterator
+from log_pipeline_revamp.errors import LogParseError
+from log_pipeline_revamp.models import LogEntry
 
 logger_filters = logging.getLogger("log_pipeline_revamp.filters")
 

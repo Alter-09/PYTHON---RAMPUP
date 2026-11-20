@@ -1,5 +1,9 @@
+"""Custom Exception Classes for the log_pipeline_revamp Package."""
+
+
 class LogPipelineError(Exception):
     """Excepción base para todas las excepciones del paquete log_pipeline_revamp."""
+
     pass
 
 
@@ -14,4 +18,5 @@ class LogParseError(LogPipelineError):
 
 class ResourceNotFoundError(LogPipelineError):
     """Lanzada cuando el archivo de log no existe en el sistema de archivos."""
+
     pass
