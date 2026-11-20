@@ -1,5 +1,6 @@
 import logging
 from typing import Generator, Iterator
+
 from log_pipeline_revamp.errors import LogParseError
 from log_pipeline_revamp.models import LogEntry
 
@@ -15,7 +16,9 @@ def parse_log_entries(lines: Iterator[str]) -> Generator[LogEntry, None, None]:
             logger_filters.warning("Omite línea corrupta en el pipeline: %s", err)
 
 
-def filter_by_level(entries: Iterator[LogEntry], level: str) -> Generator[LogEntry, None, None]:
+def filter_by_level(
+    entries: Iterator[LogEntry], level: str
+) -> Generator[LogEntry, None, None]:
     """Filtra un flujo perezoso de LogEntry manteniendo solo el nivel especificado."""
     target_level = level.upper()
     for entry in entries:
@@ -23,7 +26,9 @@ def filter_by_level(entries: Iterator[LogEntry], level: str) -> Generator[LogEnt
             yield entry
 
 
-def filter_by_service(entries: Iterator[LogEntry], service_name: str) -> Generator[LogEntry, None, None]:
+def filter_by_service(
+    entries: Iterator[LogEntry], service_name: str
+) -> Generator[LogEntry, None, None]:
     """Filtra un flujo perezoso de LogEntry por nombre de servicio exacto."""
     target_service = service_name.lower()
     for entry in entries:

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
+
 from log_pipeline_revamp.errors import LogParseError
 
 
@@ -16,14 +17,18 @@ class LogEntry:
 
     @classmethod
     def from_raw_line(cls, line: str) -> "LogEntry":
-        """Factory method que transforma una línea bruta de texto en una instancia de LogEntry."""
+        """Factory method que transforma una línea bruta de texto
+        en una instancia de LogEntry.
+        """
         clean = line.strip()
         if not clean:
             raise LogParseError(line, "Línea vacía no procesable")
 
         parts = clean.split(" ", 3)
         if len(parts) < 4:
-            raise LogParseError(line, "Número insuficiente de campos (se esperan mínimo 4)")
+            raise LogParseError(
+                line, "Número insuficiente de campos (se esperan mínimo 4)"
+            )
 
         raw_date, raw_time, raw_level, rest = parts
         try:

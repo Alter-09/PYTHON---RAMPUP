@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 from typing import Generator
+
 from log_pipeline_revamp.errors import ResourceNotFoundError
 
 logger_reader = logging.getLogger("log_pipeline_revamp.reader")
