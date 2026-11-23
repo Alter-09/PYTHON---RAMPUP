@@ -26,9 +26,18 @@ def main() -> None:
     if len(sys.argv) > 1:
         log_path = Path(sys.argv[1])
     else:
-        log_path = Path("sample.log")
-        if not log_path.exists():
-            print("Uso: python -m log_pipeline_revamp <ruta_a_archivo_de_logs>")
+        # Búsqueda automática de archivos comunes en el directorio de trabajo
+        candidates = [
+            Path("logs.log"),
+            Path("sample.log"),
+            Path("sample_lab04.log"),
+        ]
+        existing = [c for c in candidates if c.exists()]
+        if existing:
+            log_path = existing[0]
+        else:
+            print("Uso: log-pipeline <ruta_a_archivo_de_logs>")
+            print("  Ejemplo: log-pipeline logs.log")
             print("  O ejecute desde la raíz con 'python main.py'")
             sys.exit(1)
 

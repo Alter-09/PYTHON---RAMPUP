@@ -24,6 +24,36 @@ class LogEntry:
         if not clean:
             raise LogParseError(line, "Línea vacía no procesable")
 
+        # Soporte para formato con guiones: 'YYYY-MM-DD HH:MM:SS - LEVEL - MENSAJE'
+        if " - " in clean:
+            dash_parts = clean.split(" - ", 2)
+            if len(dash_parts) == 3:
+                try:
+                    timestamp = datetime.strptime(
+                        dash_parts[0].strip(), "%Y-%m-%d %H:%M:%S"
+                    )
+                except ValueError as e:
+                    raise LogParseError(
+                        line, f"Formato de fecha u hora inválido: {e}"
+                    ) from e
+
+                level = dash_parts[1].strip().upper()
+                rest = dash_parts[2].strip()
+                if ":" in rest:
+                    service, message = rest.split(":", 1)
+                    return cls(
+                        timestamp=timestamp,
+                        level=level,
+                        service=service.strip(),
+                        message=message.strip(),
+                    )
+                return cls(
+                    timestamp=timestamp,
+                    level=level,
+                    service="system",
+                    message=rest,
+                )
+
         parts = clean.split(" ", 3)
         if len(parts) < 4:
             raise LogParseError(
