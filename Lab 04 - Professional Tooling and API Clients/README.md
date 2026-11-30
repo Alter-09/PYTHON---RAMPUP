@@ -14,6 +14,10 @@ Lab 04 - Professional Tooling & API Clients/
 ├── README.md
 ├── main.py
 ├── api_client.py
+├── tests/
+│   ├── __init__.py
+│   ├── test_api_client.py
+│   └── test_log_pipeline.py
 └── log_pipeline_revamp/
     ├── __init__.py
     ├── decorators.py
@@ -60,10 +64,17 @@ Test external API consumption with graceful error handling:
 python api_client.py
 ```
 
+### 4. Run Unit Tests (Pytest)
+Execute the complete unit test suite across pipeline and API client modules:
+```bash
+pytest -v
+```
+
 ## Quality Gates & Static Code Analysis
 
 This repository adheres strictly to professional linting and type checking standards:
 
+- **Unit Testing (Pytest)**: `pytest`
 - **Formatting (Black)**: `black --check .`
 - **Linting (Ruff)**: `ruff check .`
-- **Type Checking (Mypy)**: `mypy log_pipeline_revamp api_client.py main.py`
+- **Type Checking (Mypy)**: `mypy log_pipeline_revamp api_client.py main.py tests`
