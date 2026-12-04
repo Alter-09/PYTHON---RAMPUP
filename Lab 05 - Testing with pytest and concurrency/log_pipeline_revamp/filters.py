@@ -35,4 +35,11 @@ def filter_by_service(
         if entry.service.lower() == target_service:
             yield entry
 
+def aggregate_errors_by_service(
+    entries: Iterator[LogEntry]
+) -> dict[str, int]:
+    """Agrega errores por servicio en un flujo perezoso de LogEntry."""
+    from collections import Counter
+    errors = filter_by_level(entries, "ERROR")
+    return dict(Counter(entry.service for entry in errors))
     
