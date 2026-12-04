@@ -1,4 +1,4 @@
-"""Script to generate ralistic synthetic log files"""
+"""Script to generate realistic synthetic log files."""
 
 import random
 from datetime import datetime, timedelta
@@ -19,19 +19,22 @@ INFO_MESSAGES = [
     "Metrics pushed to Prometheus",
 ]
 
+
 def generate_synthetic_logs(file_path: Path, line_count: int = 100_000) -> None:
     """Generate a synthetic log file line by line using pathlib."""
     start_time = datetime.now() - timedelta(days=1)
     with file_path.open(mode="w", encoding="utf-8") as file:
         for i in range(line_count):
-            timestamp = (start_time + timedelta(seconds=i)).strftime("%Y-%m-%d %H:%M:%S")
+            curr_time = start_time + timedelta(seconds=i)
+            timestamp = curr_time.strftime("%Y-%m-%d %H:%M:%S")
             level = random.choice(LOG_LEVELS)
             if level == "ERROR":
                 msg = random.choice(ERROR_MESSAGES)
             else:
                 msg = random.choice(INFO_MESSAGES)
             file.write(f"{timestamp} - {level} - {msg}\n")
-            
+
+
 if __name__ == "__main__":
     base_dir = Path(__file__).resolve().parent
     output_log = base_dir / "logs.log"
