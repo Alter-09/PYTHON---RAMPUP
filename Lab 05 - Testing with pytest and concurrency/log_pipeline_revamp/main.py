@@ -4,6 +4,7 @@ from pathlib import Path
 from log_pipeline_revamp.generate_logs import generate_synthetic_logs
 from log_pipeline_revamp.decorators import timer
 from log_pipeline_revamp.filters import filter_by_level, parse_log_entries
+from log_pipeline_revamp.generate_logs import generate_synthetic_logs
 from log_pipeline_revamp.reader import stream_log_lines
 
 
