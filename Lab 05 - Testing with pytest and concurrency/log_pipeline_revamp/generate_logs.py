@@ -37,7 +37,7 @@ def generate_synthetic_logs(file_path: Path, line_count: int = 100_000) -> None:
 
 if __name__ == "__main__":
     base_dir = Path(__file__).resolve().parent
-    output_log = base_dir / "logs.log"
+    output_log = base_dir / "sample_lab05.log"
     print(f"Generating 100,000 log entries into '{output_log}'...")
     generate_synthetic_logs(output_log, line_count=100_000)
     print("Done!")
