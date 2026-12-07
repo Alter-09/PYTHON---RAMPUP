@@ -19,10 +19,10 @@ def test_log_entry_from_raw_line_success() -> None:
 @pytest.mark.parametrize(
     "invalid_line, expected_reason",
     [
-        ("", "Línea vacía no procesable"),
-        ("2026-10-20 10:00:00 [INFO]", "Número insuficiente de campos"),
-        ("INVALID_DATE 10:00:00 [INFO] srv: msg", "Formato de fecha u hora inválido"),
-        ("2026-10-20 10:00:00 [INFO] srv_no_colon", "Falta el delimitador 'service: message'"),
+        ("", "Empty line cannot be processed"),
+        ("2026-10-20 10:00:00 [INFO]", "Insufficient number of fields"),
+        ("INVALID_DATE 10:00:00 [INFO] srv: msg", "Invalid date or time format"),
+        ("2026-10-20 10:00:00 [INFO] srv_no_colon", "Missing 'service: message' delimiter"),
     ],
 )
 

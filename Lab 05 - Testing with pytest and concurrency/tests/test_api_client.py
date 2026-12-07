@@ -1,4 +1,4 @@
-""" """
+"""test_api_client.py - Unit tests for ApiClient using unittest.mock."""
 from unittest.mock import MagicMock, patch
 import pytest
 import requests
@@ -6,7 +6,7 @@ from api_client import ApiClient, ApiError
 
 @patch("requests.Session.request")
 def test_api_client_get_success(mock_request: MagicMock) -> None:
-    """ """
+    """Verifies successful GET request and JSON parsing."""
     # Arrange
     mock_response = MagicMock()
     mock_response.ok = True
@@ -24,7 +24,7 @@ def test_api_client_get_success(mock_request: MagicMock) -> None:
 
 @patch("requests.Session.request")
 def test_api_client_raises_api_error_on_404(mock_request: MagicMock) -> None:
-    """Verifica que una respuesta HTTP 404 simulada lance un ApiError."""
+    """Verifies that a mocked HTTP 404 response raises ApiError."""
     mock_response = MagicMock()
     mock_response.ok = False 
     mock_response.status_code = 404 
@@ -42,7 +42,7 @@ def test_api_client_raises_api_error_on_404(mock_request: MagicMock) -> None:
 
 @patch("requests.Session.request")
 def test_api_client_raises_api_error_on_500(mock_request: MagicMock) -> None:
-    """ """
+    """Verifies that a mocked HTTP 500 response raises ApiError."""
     mock_response = MagicMock()
     mock_response.ok = False 
     mock_response.status_code = 500 

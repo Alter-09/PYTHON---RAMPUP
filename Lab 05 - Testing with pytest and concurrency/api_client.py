@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 class ApiError(Exception):
-    """Excepción personalizada para errores devueltos por el servicio API remoto."""
+    """Custom exception for errors returned by the remote API service."""
 
     def __init__(self, status_code: int, message: str) -> None:
         self.status_code = status_code
@@ -21,7 +21,7 @@ class ApiError(Exception):
 
 
 class ApiClient:
-    """Cliente HTTP robusto con control de sesión, timeouts y manejo de errores."""
+    """Resilient HTTP client with session reuse, timeouts, and error handling."""
 
     DEFAULT_BASE_URL: str = "https://jsonplaceholder.typicode.com"
     DEFAULT_TIMEOUT: float = 5.0
@@ -48,33 +48,33 @@ class ApiClient:
         self.close()
 
     def close(self) -> None:
-        """Cierra la sesión HTTP liberando recursos de conexión."""
+        """Closes the HTTP session and releases connection resources."""
         self.session.close()
 
     def _request(self, method: str, endpoint: str, **kwargs: Any) -> Any:
-        """Envía una petición HTTP con control estricto de timeout y respuesta."""
+        """Sends an HTTP request with strict timeout and response validation."""
         url = f"{self.base_url}/{endpoint.lstrip('/')}"
         kwargs.setdefault("timeout", self.timeout)
 
-        logger.debug("Enviando petición HTTP %s a: %s", method, url)
+        logger.debug("Sending HTTP %s request to: %s", method, url)
         try:
             response = self.session.request(method, url, **kwargs)
         except requests.exceptions.Timeout as err:
             logger.error(
-                "Timeout tras %.2f segundos contactando %s: %s", self.timeout, url, err
+                "Timeout after %.2f seconds contacting %s: %s", self.timeout, url, err
             )
             raise ApiError(
-                status_code=408, message=f"Petición timed out tras {self.timeout}s"
+                status_code=408, message=f"Request timed out after {self.timeout}s"
             ) from err
         except requests.exceptions.RequestException as err:
-            logger.error("Fallo de red o conexión HTTP en %s: %s", url, err)
+            logger.error("Network or HTTP connection failure at %s: %s", url, err)
             raise ApiError(
-                status_code=500, message=f"Error de red o conexión: {err}"
+                status_code=500, message=f"Network or connection error: {err}"
             ) from err
 
         if not response.ok:
             logger.error(
-                "Respuesta no exitosa de API: status=%d, url=%s, body=%s",
+                "Unsuccessful API response: status=%d, url=%s, body=%s",
                 response.status_code,
                 url,
                 response.text,
@@ -85,31 +85,31 @@ class ApiClient:
         try:
             return response.json()
         except ValueError as err:
-            logger.error("Respuesta no parseable como JSON: %s", response.text)
+            logger.error("Response is not valid JSON: %s", response.text)
             raise ApiError(
-                status_code=response.status_code, message="Respuesta no es JSON válido"
+                status_code=response.status_code, message="Response is not valid JSON"
             ) from err
 
     # --------------------------------------------------------------------------
-    # 3 Endpoints de negocio consumidos
+    # 3 Consumed Business Endpoints
     # --------------------------------------------------------------------------
 
     def get_posts(self, limit: int = 5) -> list[dict[str, Any]]:
-        """Endpoint 1: Obtiene una lista de publicaciones con límite de resultados."""
+        """Endpoint 1: Fetches a list of posts with a result limit."""
         data = self._request("GET", "/posts", params={"_limit": limit})
         if isinstance(data, list):
             return data
         return []
 
     def get_post_by_id(self, post_id: int) -> dict[str, Any]:
-        """Endpoint 2: Obtiene una publicación específica por su identificador."""
+        """Endpoint 2: Fetches a single post by its identifier."""
         data = self._request("GET", f"/posts/{post_id}")
         if isinstance(data, dict):
             return data
         return {}
 
     def create_post(self, title: str, body: str, user_id: int = 1) -> dict[str, Any]:
-        """Endpoint 3: Crea un nuevo recurso publicando un payload JSON."""
+        """Endpoint 3: Creates a new resource by posting a JSON payload."""
         payload = {"title": title, "body": body, "userId": user_id}
         data = self._request("POST", "/posts", json=payload)
         if isinstance(data, dict):

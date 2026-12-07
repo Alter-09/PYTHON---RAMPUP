@@ -7,7 +7,7 @@ F = TypeVar("F", bound=Callable[..., Any])
 
 
 def timer(func: F) -> F:
-    """Decorador para medir el tiempo de ejecución de funciones usando logging."""
+    """Decorator to measure function execution time using logging."""
 
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
@@ -16,7 +16,7 @@ def timer(func: F) -> F:
         result = func(*args, **kwargs)
         elapsed = time.perf_counter() - start_time
         logger.info(
-            "Función '%s' ejecutada en %.4f segundos.", func.__qualname__, elapsed
+            "Function '%s' executed in %.4f seconds.", func.__qualname__, elapsed
         )
         return result
 
@@ -24,7 +24,7 @@ def timer(func: F) -> F:
 
 
 def log_execution(level: int = logging.DEBUG) -> Callable[[F], F]:
-    """Decorador parametrizado para registrar llamadas a funciones y sus argumentos."""
+    """Parameterized decorator to log function calls and their arguments."""
 
     def decorator(func: F) -> F:
         @functools.wraps(func)
@@ -32,18 +32,18 @@ def log_execution(level: int = logging.DEBUG) -> Callable[[F], F]:
             logger = logging.getLogger(func.__module__)
             logger.log(
                 level,
-                "Ejecutando %s | args=%s kwargs=%s",
+                "Executing %s | args=%s kwargs=%s",
                 func.__qualname__,
                 args,
                 kwargs,
             )
             try:
                 result = func(*args, **kwargs)
-                logger.log(level, "%s finalizó con éxito.", func.__qualname__)
+                logger.log(level, "%s completed successfully.", func.__qualname__)
                 return result
             except Exception as e:
                 logger.error(
-                    "Error durante la ejecución de %s: %s",
+                    "Error during execution of %s: %s",
                     func.__qualname__,
                     e,
                     exc_info=True,

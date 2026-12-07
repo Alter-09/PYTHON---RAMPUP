@@ -10,7 +10,7 @@ from log_pipeline_revamp.reader import stream_log_lines
 
 @timer
 def run_cli_pipeline(log_path: Path) -> int:
-    """Función de demostración CLI del paquete log_pipeline_revamp."""
+    """CLI demonstration function for the log_pipeline_revamp package."""
     lines = stream_log_lines(log_path)
     entries = parse_log_entries(lines)
     errors = filter_by_level(entries, "ERROR")
@@ -23,7 +23,7 @@ def run_cli_pipeline(log_path: Path) -> int:
     return count
 
 def main(log_path: Path | None = None, line_count: int = 50) -> None:
-    """Punto de entrada de línea de comandos para log-pipeline."""
+    """Command-line entry point for log-pipeline."""
     if log_path is None:
         if len(sys.argv) > 1:
             log_path = Path(sys.argv[1])
@@ -39,15 +39,15 @@ def main(log_path: Path | None = None, line_count: int = 50) -> None:
                 log_path = existing[0]
             else:
                 log_path = Path("sample_lab05.log")
-                print(f"Generando {line_count} logs de demo en '{log_path}'...")
+                print(f"Generating {line_count} demo logs into '{log_path}'...")
                 generate_synthetic_logs(log_path, line_count=line_count)
     elif not log_path.exists():
-        print(f"Generando {line_count} logs de demo en '{log_path}'...")
+        print(f"Generating {line_count} demo logs into '{log_path}'...")
         generate_synthetic_logs(log_path, line_count=line_count)
 
-    print(f"--- Procesando archivo: {log_path} ---")
+    print(f"--- Processing file: {log_path} ---")
     total = run_cli_pipeline(log_path)
-    print(f"--- Total de errores encontrados: {total} ---")
+    print(f"--- Total errors found: {total} ---")
 
 if __name__ == "__main__":
     main()
