@@ -2,6 +2,8 @@
 
 import asyncio
 import time
+from typing import Any
+
 import httpx
 
 ENDPOINTS = [
@@ -13,7 +15,7 @@ ENDPOINTS = [
 ]
 
 
-async def fetch_single(client: httpx.AsyncClient, url: str, index: int) -> dict:
+async def fetch_single(client: httpx.AsyncClient, url: str, index: int) -> dict[str, Any]:
     """Fetches data asynchronously from a single endpoint."""
     print(f"[{index}/{len(ENDPOINTS)}] [START] Async fetch: {url}")
     response = await client.get(url, timeout=5.0)
@@ -22,7 +24,7 @@ async def fetch_single(client: httpx.AsyncClient, url: str, index: int) -> dict:
     return response.json()  # type: ignore[no-any-return]
 
 
-async def fetch_all_async() -> list[dict]:
+async def fetch_all_async() -> list[dict[str, Any]]:
     """Fetches data concurrently from all endpoints using httpx.AsyncClient and asyncio.gather."""
     start_time = time.perf_counter()
     print("--- Starting Asynchronous (Concurrent) Fetching ---")

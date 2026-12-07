@@ -1,6 +1,8 @@
 """sync_fetch.py - Sequential Synchronous HTTP Fetching for Lab 05 Performance Comparison."""
 
 import time
+from typing import Any
+
 import requests
 
 ENDPOINTS = [
@@ -12,7 +14,8 @@ ENDPOINTS = [
 ]
 
 
-def fetch_all_sync() -> list[dict]:
+# pyrefly: ignore[implicit-any-type-argument]
+def fetch_all_sync() -> list[dict[str, Any]]:
     """Fetches data sequentially from all endpoints using requests.Session."""
     session = requests.Session()
     results = []

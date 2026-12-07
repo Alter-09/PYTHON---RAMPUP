@@ -52,30 +52,15 @@ def run_log_pipeline_demo() -> None:
 
 
 def run_api_client_demo() -> None:
-    """Demonstrates ApiClient REST requests with error handling."""
+    """Runs the full ApiClient demonstration from api_client.py."""
     print("\n--- [2] REST API CLIENT DEMONSTRATION ---")
     try:
-        from api_client import ApiClient, ApiError
+        from api_client import demo_api_client
     except ImportError:
-        print(" Could not import ApiClient from api_client.py.")
+        print(" Could not import demo_api_client from api_client.py.")
         return
 
-    with ApiClient(base_url="https://jsonplaceholder.typicode.com", timeout=5.0) as client:
-        try:
-            print("\n Fetching valid endpoint '/posts/1':")
-            data = client.get_post_by_id(1)
-            print(
-                f"    Response Received -> ID: {data.get('id')}, "
-                f"Title: '{data.get('title')}'"
-            )
-
-            print("\n🔹 Testing Error Handling on Invalid Endpoint '/posts/999999':")
-            client.get_post_by_id(999999)
-        except ApiError as err:
-            print(
-                f"    ApiError Handled Gracefully! "
-                f"Status Code: {err.status_code} | Msg: {err.message}"
-            )
+    demo_api_client()
 
 
 def run_concurrency_benchmark() -> None:
@@ -89,7 +74,7 @@ def run_concurrency_benchmark() -> None:
         t0 = time.perf_counter()
         fetch_all_sync()
         sync_elapsed = time.perf_counter() - t0
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f" Error executing sync_fetch: {e}")
 
     async_elapsed = 0.0
@@ -99,7 +84,7 @@ def run_concurrency_benchmark() -> None:
         t0 = time.perf_counter()
         asyncio.run(fetch_all_async())
         async_elapsed = time.perf_counter() - t0
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f" Error executing async_fetch: {e}")
 
     if sync_elapsed > 0 and async_elapsed > 0:

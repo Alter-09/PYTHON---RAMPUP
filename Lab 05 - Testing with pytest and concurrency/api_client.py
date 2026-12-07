@@ -41,10 +41,15 @@ class ApiClient:
             }
         )
 
-    def __enter__(self) -> "ApiClient":
+    def __enter__(self) -> "ApiClient":  # noqa: PYI034
         return self
 
-    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+    def __exit__(
+        self,
+        exc_type: object,
+        exc_val: object,
+        exc_tb: object,
+    ) -> None:
         self.close()
 
     def close(self) -> None:

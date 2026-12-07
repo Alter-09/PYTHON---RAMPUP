@@ -1,7 +1,8 @@
 import functools
 import logging
 import time
-from typing import Any, Callable, TypeVar
+from collections.abc import Callable
+from typing import Any, TypeVar
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -41,12 +42,10 @@ def log_execution(level: int = logging.DEBUG) -> Callable[[F], F]:
                 result = func(*args, **kwargs)
                 logger.log(level, "%s completed successfully.", func.__qualname__)
                 return result
-            except Exception as e:
-                logger.error(
-                    "Error during execution of %s: %s",
+            except Exception:
+                logger.exception(
+                    "Error during execution of %s",
                     func.__qualname__,
-                    e,
-                    exc_info=True,
                 )
                 raise
 

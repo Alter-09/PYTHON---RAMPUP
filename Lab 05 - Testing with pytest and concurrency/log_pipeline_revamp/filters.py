@@ -1,5 +1,5 @@
 import logging
-from typing import Generator, Iterator
+from collections.abc import Generator, Iterable, Iterator
 
 from log_pipeline_revamp.errors import LogParseError
 from log_pipeline_revamp.models import LogEntry
@@ -17,7 +17,7 @@ def parse_log_entries(lines: Iterator[str]) -> Generator[LogEntry, None, None]:
 
 
 def filter_by_level(
-    entries: Iterator[LogEntry], level: str
+    entries: Iterable[LogEntry], level: str
 ) -> Generator[LogEntry, None, None]:
     """Filters a lazy stream of LogEntry objects, keeping only the specified level."""
     target_level = level.upper()
@@ -36,9 +36,9 @@ def filter_by_service(
             yield entry
 
 def aggregate_errors_by_service(
-    entries: Iterator[LogEntry]
+    entries: Iterable[LogEntry]
 ) -> dict[str, int]:
-    """Agrega errores por servicio en un flujo perezoso de LogEntry."""
+    """Aggregates ERROR log counts by service name from an iterable of LogEntry."""
     from collections import Counter
     errors = filter_by_level(entries, "ERROR")
     return dict(Counter(entry.service for entry in errors))
