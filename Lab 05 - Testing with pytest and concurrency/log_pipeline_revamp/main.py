@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+from log_pipeline_revamp.generate_logs import generate_synthetic_logs
 from log_pipeline_revamp.decorators import timer
 from log_pipeline_revamp.filters import filter_by_level, parse_log_entries
 from log_pipeline_revamp.reader import stream_log_lines
@@ -20,31 +21,32 @@ def run_cli_pipeline(log_path: Path) -> int:
 
     return count
 
-
-def main() -> None:
+def main(log_path: Path | None = None, line_count: int = 50) -> None:
     """Punto de entrada de línea de comandos para log-pipeline."""
-    if len(sys.argv) > 1:
-        log_path = Path(sys.argv[1])
-    else:
-        # Búsqueda automática de archivos comunes en el directorio de trabajo
-        candidates = [
-            Path("logs.log"),
-            Path("sample.log"),
-            Path("sample_lab04.log"),
-        ]
-        existing = [c for c in candidates if c.exists()]
-        if existing:
-            log_path = existing[0]
+    if log_path is None:
+        if len(sys.argv) > 1:
+            log_path = Path(sys.argv[1])
         else:
-            print("Uso: log-pipeline <ruta_a_archivo_de_logs>")
-            print("  Ejemplo: log-pipeline logs.log")
-            print("  O ejecute desde la raíz con 'python main.py'")
-            sys.exit(1)
+            candidates = [
+                Path("logs.log"),
+                Path("sample.log"),
+                Path("sample_lab04.log"),
+                Path("sample_lab05.log"),
+            ]
+            existing = [c for c in candidates if c.exists()]
+            if existing:
+                log_path = existing[0]
+            else:
+                log_path = Path("sample_lab05.log")
+                print(f"Generando {line_count} logs de demo en '{log_path}'...")
+                generate_synthetic_logs(log_path, line_count=line_count)
+    elif not log_path.exists():
+        print(f"Generando {line_count} logs de demo en '{log_path}'...")
+        generate_synthetic_logs(log_path, line_count=line_count)
 
     print(f"--- Procesando archivo: {log_path} ---")
     total = run_cli_pipeline(log_path)
     print(f"--- Total de errores encontrados: {total} ---")
-
 
 if __name__ == "__main__":
     main()
