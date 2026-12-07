@@ -30,7 +30,9 @@ def fetch_all_sync() -> list[dict[str, Any]]:
         results.append(data)
 
     elapsed = time.perf_counter() - start_time
-    print(f"\n Total SYNCHRONOUS Execution Time: {elapsed:.4f} seconds for {len(results)} endpoints.\n")
+    print(
+        f"\n Total SYNCHRONOUS Execution Time: {elapsed:.4f} seconds for {len(results)} endpoints.\n"
+    )
     return results
 
 

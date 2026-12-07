@@ -5,7 +5,6 @@ class LogPipelineError(Exception):
     """Base exception for all errors in the log_pipeline_revamp package."""
 
 
-
 class LogParseError(LogPipelineError):
     """Raised when a log line has an invalid syntactic format."""
 
@@ -17,4 +16,3 @@ class LogParseError(LogPipelineError):
 
 class ResourceNotFoundError(LogPipelineError):
     """Raised when the log file does not exist on the filesystem."""
-

@@ -9,6 +9,7 @@ Allows interactive rehearsal and benchmarking of all modules:
 
 import asyncio
 import logging
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -31,7 +32,8 @@ def display_menu() -> None:
     print(" [2]  Run REST ApiClient (Session Reuse & Error Handling)")
     print(" [3]  Run Concurrency Benchmark (Sync vs Async Fetching)")
     print(" [4]  Run Automated Pytest Suite (All Unit Tests)")
-    print(" [5]  Exit")
+    print(" [5]  Run All Quality Gates (ruff, black, mypy)")
+    print(" [6]  Exit")
     print("=" * 64)
 
 
@@ -113,11 +115,50 @@ def run_pytest_suite() -> None:
         print(" pytest is not installed in the current environment.")
 
 
+def run_quality_gates() -> None:
+    """Runs ruff, black, mypy, and pytest in sequence."""
+    print("\n--- [5] QUALITY GATES (RUFF, BLACK, MYPY, PYTEST) ---")
+    base_dir = Path(__file__).resolve().parent
+    checks = [
+        ("Ruff (Linter)", [sys.executable, "-m", "ruff", "check", "."]),
+        ("Black (Formatting)", [sys.executable, "-m", "black", "--check", "."]),
+        (
+            "Mypy (Type Checking)",
+            [
+                sys.executable,
+                "-m",
+                "mypy",
+                "log_pipeline_revamp",
+                "api_client.py",
+                "main.py",
+                "sync_fetch.py",
+                "async_fetch.py",
+                "tests",
+            ],
+        ),
+    ]
+
+    all_passed = True
+    for name, cmd in checks:
+        print(f"\n> Running {name}...")
+        result = subprocess.run(cmd, cwd=base_dir, check=False)
+        if result.returncode != 0:
+            all_passed = False
+            print(f"[FAIL] {name} failed with exit code {result.returncode}.")
+        else:
+            print(f"[OK] {name} passed.")
+
+    if all_passed:
+        print("\nALL QUALITY GATES PASSED!")
+    else:
+        print("\nSOME QUALITY GATES FAILED.")
+
+
 def main() -> None:
     """Interactive loop entry point."""
     while True:
         display_menu()
-        choice = input("Select an option [1-5]: ").strip()
+        choice = input("Select an option [1-6]: ").strip()
 
         if choice == "1":
             run_log_pipeline_demo()
@@ -128,12 +169,12 @@ def main() -> None:
         elif choice == "4":
             run_pytest_suite()
         elif choice == "5":
-            print(
-                "\n Exiting Lab 05 Rehearsal CLI. "
-            )
+            run_quality_gates()
+        elif choice == "6":
+            print("\n Exiting Lab 05 Rehearsal CLI. ")
             sys.exit(0)
         else:
-            print("\n Invalid choice. Please enter a number between 1 and 5.")
+            print("\n Invalid choice. Please enter a number between 1 and 6.")
 
         input("\nPress ENTER to return to the main menu...")
 

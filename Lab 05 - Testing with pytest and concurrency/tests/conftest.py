@@ -1,10 +1,13 @@
 """
-Shared global fixtures for the pytest suite. 
+Shared global fixtures for the pytest suite.
 """
 
 from datetime import datetime
+
 import pytest
+
 from log_pipeline_revamp.models import LogEntry
+
 
 @pytest.fixture
 def sample_log_entries() -> list[LogEntry]:
@@ -36,12 +39,12 @@ def sample_log_entries() -> list[LogEntry]:
         ),
     ]
 
+
 @pytest.fixture
 def raw_log_lines() -> list[str]:
     """docstring.lol"""
     return [
-        "2026-10-20 10:00:00 [INFO] auth_service: User login successful", 
-        "2026-10-20 10:01:15 [ERROR] db_service: Connection timeout to postgres", 
-        "2026-10-20 10:02:45 [ERROR] payment_gateway: Card processor declined transaction", 
-        ]
-
+        "2026-10-20 10:00:00 [INFO] auth_service: User login successful",
+        "2026-10-20 10:01:15 [ERROR] db_service: Connection timeout to postgres",
+        "2026-10-20 10:02:45 [ERROR] payment_gateway: Card processor declined transaction",
+    ]

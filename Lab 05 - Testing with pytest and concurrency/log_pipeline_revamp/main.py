@@ -21,6 +21,7 @@ def run_cli_pipeline(log_path: Path) -> int:
 
     return count
 
+
 def main(log_path: Path | None = None, line_count: int = 50) -> None:
     """Command-line entry point for log-pipeline."""
     if log_path is None:
@@ -47,6 +48,7 @@ def main(log_path: Path | None = None, line_count: int = 50) -> None:
     print(f"--- Processing file: {log_path} ---")
     total = run_cli_pipeline(log_path)
     print(f"--- Total errors found: {total} ---")
+
 
 if __name__ == "__main__":
     main()
