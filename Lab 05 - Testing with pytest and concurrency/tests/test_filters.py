@@ -24,7 +24,7 @@ def test_filter_by_level_empty_input() -> None:
     "target_level, expected_count",
     [
         ("INFO", 1),
-        ("INFO", 2),
+        ("ERROR", 2),
         ("WARNING", 1),
         ("DEBUG", 0),
     ]

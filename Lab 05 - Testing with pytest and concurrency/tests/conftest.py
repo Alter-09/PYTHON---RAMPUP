@@ -19,7 +19,7 @@ def sample_log_entries() -> list[LogEntry]:
         LogEntry(
             timestamp=datetime(2026, 10, 20, 10, 2, 45),
             level="ERROR",
-            service="payment_getaway",
+            service="payment_gateway",
             message="Card processor declined transaction",
         ),
         LogEntry(
