@@ -25,7 +25,7 @@ dev=[
 ]
 
 [project.scripts]
-device-monitor = "device-monitor.cli:main"
+device-monitor = "device_monitor.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
